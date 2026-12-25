@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/parentScrollview"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fadingEdge="none">
+
+    <LinearLayout
+        android:id="@+id/lin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/img_anim_scanbt"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_gravity="center_horizontal"
+            android:visibility="gone" />
+
+        <co.dspread.demoui.InnerListview
+            android:id="@+id/lv_indicator_BTPOS"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:cacheColorHint="@android:color/transparent"
+            android:divider="#FFA0A0A0"
+            android:dividerHeight="1dp"
+            android:listSelector="#00FFFFFF"
+            android:paddingLeft="10dp"
+            android:paddingRight="10dp"
+            android:scrollbars="none"
+            android:visibility="gone"></co.dspread.demoui.InnerListview>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnBT"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/please_select_bt_name" />
+
+            <Button
+                android:id="@+id/serialPort"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/open_serial_port"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/doTradeButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="Start Trade" />
+
+            <Button
+                android:id="@+id/disconnect"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="@string/disconnect" />
+
+            <Button
+                android:id="@+id/btnUSB"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/scan_usb_device" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:orientation="vertical">
+
+            <EditText
+                android:id="@+id/et_trade_interval"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="时间间隔(秒)"
+                android:text="2">
+
+            </EditText>
+
+
+            <TextView
+                android:id="@+id/tv_trade_success_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="交易成功次数:0" />
+
+
+            <TextView
+                android:id="@+id/tv_trade_fail_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="交易失败次数:0" />
+
+            <Button
+                android:id="@+id/bt_stop_trade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="停止交易"></Button>
+
+            <Button
+                android:id="@+id/btn_single_trade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:enabled="false"
+                android:text="单次交易"></Button>
+
+            <Button
+                android:id="@+id/updateFW"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="update FW"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/getEMVAPP"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="UpdateKeys"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK651"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Update2048RSAForProdDevice"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK652"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="GetTransportKey"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK653"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="UpdateIPEKByTransportKey"
+                android:visibility="gone" />
+
+
+            <Button
+                android:id="@+id/updateTestIPEK654"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="getKeyCheckValueIndex0"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK656"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="getKeyCheckValueIndex4"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK660"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="UpdateGroup1KEY_TMK"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK673"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="UpdateGroup1KEY_PIN"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK679"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="UpdateGroup1KEY_DATA"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK73"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="UpdateGroup1KEY_EMV"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK75"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="writeCard"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK157"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="readCard"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK158"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="finishCard"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK160"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateTestIPEKFor29000405621011400160"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK199"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateTestIPEKFor29000405621011400199"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK200"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateTestIPEKFor29000405621011400200"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK201"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateTestIPEKFor29000405621011400201"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK203"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateTestIPEKFor29000405621011400203"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTestIPEK204"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateTestIPEKFor29000405621011400204"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/changeBTName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="changeBTName"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/doTradeButton2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="doTradeButton2"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateFimwareForA27"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateFimwareForA27"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateFimwareForA45"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateFimwareForA45"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateWorkKeyByTransportKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateWorkKeyByTransportKey"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/getTransportKey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="getTransportKey"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateIPEKFor46000302120110050309"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateIPEKFor46000302120110050309"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/requestCSR"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="requestCSR"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/storeCertificates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="storeCertificates"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/readCertificates"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="readCertificates"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/getDataSignature"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="getDataSignature"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateIPEKbyRSA"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateIPEKbyRSA"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateWorkey"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateWorkey"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/powerOnICC"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="powerOnICC"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/selectApplet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="selectApplet"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/getTrackData"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="getTrackData"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/powerOffICC"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="powerOffICC"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/injectAllIpek1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="injectAllIpek"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/injectAllIpek2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="injectAllIpek"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateTMKToDefault"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateTMKToDefault"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnCrateSignMsg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="creat Signature Date"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnQuickEMV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/text_quick_emv"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnEMVTest"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="update emv"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnAutoEMV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="auto emv update"
+                android:visibility="gone" />
+
+
+            <Button
+                android:id="@+id/btnQuickEMVtrade"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/text_quick_emv_trade"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/updateRSA"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="updateRSA"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/testMifare"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="testMifare"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/sessionKeys"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="generateSessionKeys"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/et_apdu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="apdu string"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+
+                android:layout_height="wrap_content"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/powerOn"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="powerOn" />
+
+                <Button
+                    android:id="@+id/sendApdu"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="sendApdu" />
+
+                <Button
+                    android:id="@+id/powerOff"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="powerOff" />
+
+            </LinearLayout>
+
+
+            <EditText
+                android:id="@+id/keyindex"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:layout_marginRight="5dip"
+                android:gravity="center"
+                android:hint="key index"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/amountEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:layout_marginRight="5dip"
+                android:gravity="center"
+                android:visibility="gone" />
+
+            <EditText
+                android:id="@+id/statusEditText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="5dip"
+                android:layout_marginRight="5dip"
+                android:editable="false"
+                android:textIsSelectable="true" />
+
+            <EditText
+                android:id="@+id/chipStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dip"
+                android:layout_marginRight="5dip"
+                android:hint="chip data" />
+
+            <WebView
+                android:id="@+id/webview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                tools:ignore="WebViewLayout" />
+
+            <co.dspread.demoui.utils.NestedListView
+                android:id="@+id/listViewItem"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+            </co.dspread.demoui.utils.NestedListView>
+
+        </LinearLayout>
+
+        <LinearLayout
+
+            android:id="@+id/mifareid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/li"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/search_card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/poll_card" />
+
+                <Button
+                    android:id="@+id/verify_card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/verify_card" />
+
+                <Spinner
+                    android:id="@+id/verift_spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/li3"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/li"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/operate_card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/operate_card" />
+
+                <Spinner
+                    android:id="@+id/cmd_spinner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/li2"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/li3"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/read_card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/read_card" />
+
+                <Button
+                    android:id="@+id/write_card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/write_card" />
+
+                <Button
+                    android:id="@+id/transfer_card"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/transfer_card" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/finish_card"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/finish_card" />
+
+            <RelativeLayout
+                android:id="@+id/ra"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/li2">
+
+                <TextView
+                    android:id="@+id/tv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="key value or cardData:" />
+
+                <EditText
+                    android:id="@+id/status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/tv"
+                    android:hint="please input key value or cardData"
+                    android:text="ffffffffffff" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/ra2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/ra">
+
+                <TextView
+                    android:id="@+id/tv2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="block addr:" />
+
+                <EditText
+                    android:id="@+id/block_address"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/tv2"
+                    android:hint="please input block addr"
+                    android:text="0A" />
+            </RelativeLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/ul_ll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/li4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/poll_ulcard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/poll_card" />
+
+                <Button
+                    android:id="@+id/verify_ulcard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/verify_card" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/li5"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/get_ul"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="get UL Info" />
+
+                <Button
+                    android:id="@+id/write_ul"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="write UL" />
+
+                <Button
+                    android:id="@+id/read_ulcard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="read UL" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/fast_read_ul"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="fase read UL" />
+
+                <Button
+                    android:id="@+id/finish_ulcard"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/finish_card" />
+            </LinearLayout>
+
+            <RelativeLayout
+                android:id="@+id/ra11"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/li2">
+
+                <TextView
+                    android:id="@+id/tv11"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="key value or cardData:" />
+
+                <EditText
+                    android:id="@+id/status11"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/tv11"
+                    android:hint="please input key value or cardData"
+                    android:text="ffffffffffff" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/ra12"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_below="@id/ra">
+
+                <TextView
+                    android:id="@+id/tv12"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="block addr:" />
+
+                <EditText
+                    android:id="@+id/block_address11"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@id/tv12"
+                    android:hint="please input block addr"
+                    android:text="0A" />
+            </RelativeLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

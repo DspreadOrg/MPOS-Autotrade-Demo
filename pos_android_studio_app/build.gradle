@@ -1,0 +1,119 @@
+apply plugin: 'com.android.application'
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.github.megatronking.stringfog:gradle-plugin:4.0.1'
+        classpath 'com.github.megatronking.stringfog:xor:4.0.1'
+    }
+}
+
+def releaseStorePath = providers.environmentVariable('ANDROID_KEYSTORE_PATH').orNull
+def releaseStorePassword = providers.environmentVariable('ANDROID_KEYSTORE_PASSWORD').orNull
+def releaseKeyAlias = providers.environmentVariable('ANDROID_KEY_ALIAS').orNull
+def releaseKeyPassword = providers.environmentVariable('ANDROID_KEY_PASSWORD').orNull
+def signingValues = [releaseStorePath, releaseStorePassword, releaseKeyAlias, releaseKeyPassword]
+def hasReleaseSigning = signingValues.every { it != null && !it.isEmpty() }
+if ((signingValues.any { it != null } || providers.gradleProperty('requireReleaseSigning').isPresent()) && !hasReleaseSigning) {
+    throw new GradleException('Release signing requires ANDROID_KEYSTORE_PATH, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD.')
+}
+
+android {
+    namespace "co.dspread.demoui"
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(releaseStorePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+            }
+        }
+    }
+    compileSdkVersion 33
+    buildToolsVersion "34.0.0"
+
+    defaultConfig {
+        applicationId "co.dspread.demoui"
+        minSdkVersion 24
+        targetSdkVersion 34
+        versionCode 105
+        versionName "4.0.20"
+        ndk {
+            moduleName "serial_port"
+        }
+        missingDimensionStrategy "defaultSDK", "sdkWithBC", "sdkWithoutBC"
+    }
+
+    subprojects {
+        task allDeps(type: DependencyReportTask) {}
+    }
+
+    buildFeatures{
+        dataBinding = true;
+        buildConfig = true;
+    }
+    buildTypes {
+        debug {
+            debuggable true
+//            buildConfigField "Boolean", "DEBUG_MODE", "true"
+        }
+        release {
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    sourceSets.main {
+        jniLibs.srcDir 'libs'
+        jni.srcDirs = []
+    }
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+        disable 'MissingTranslation'
+        disable 'ExtraTranslation'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    configurations {
+        all*.exclude group: 'org.bouncycastle'
+    }
+
+    configurations.all {
+        // don't cache changing modules at all
+        resolutionStrategy.cacheChangingModulesFor 0, 'seconds'
+    }
+
+}
+repositories {
+    flatDir {
+        dirs 'libs' // 指向存放 AAR 文件的目录
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation files('libs/sun.misc.BASE64Decoder.jar')
+   // implementation(name:'dspread_customer_pos_sdk-8.0.4-min',ext:'aar')
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation files('libs/dspread_pos_sdk_8.7.4.jar')
+    //implementation files('libs\\dspread_customer_pos_sdk_8.1.1-beta.jar')
+    //dspread_pos_sdk_8.7.4
+
+    // 注意：bcprov-jdk15on-160.jar 已经包含在 SDK AAR 中，不需要重复添加
+    //implementation files('libs\\bcprov-jdk15on-160.jar')
+   // implementation files('libs\\dspread_customer_pos_sdk_8.0.8-beta.jar')
+    //implementation group: 'com.dspread.library', name: 'dspread_customer_pos_sdk', version: '8.0.4', changing: true
+
+   // implementation files('libs/dspread_pos_sdk_8.4.9-beta.aar')
+}

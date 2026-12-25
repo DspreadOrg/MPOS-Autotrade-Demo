@@ -1,0 +1,25 @@
+.gradle/
+.idea/
+.workbuddy/
+**/build/
+**/release/
+/pos_android_studio_app/proguard/mapping.txt
+local.properties
+*.iml
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+*.appstore
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+
+# Other SDK versions are not used by this demo.
+/pos_android_studio_app/libs/*
+!/pos_android_studio_app/libs/dspread_pos_sdk_8.7.4.jar
+!/pos_android_studio_app/libs/sun.misc.BASE64Decoder.jar
