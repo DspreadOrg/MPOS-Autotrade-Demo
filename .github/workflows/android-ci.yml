@@ -21,7 +21,9 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: gradle
-      - name: Install Android SDK packages
-        run: sdkmanager 'platforms;android-33' 'build-tools;34.0.0'
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-33 build-tools;34.0.0'
       - name: Build debug APK and run unit tests
         run: bash ./gradlew --no-daemon :pos_android_studio_app:assembleDebug :pos_android_studio_app:testDebugUnitTest
